@@ -1,0 +1,33 @@
+backend-master/
+├── 📄 .gitignore          (Не использовать)
+├── 📄 AGENTS.md           (Не использовать)
+├── 📄 CLAUDE.md           (Не использовать)
+├── 📄 README.md           (Не использовать)
+├── 📄 bun.lock            (Не использовать)
+├── 📄 eslint.config.mjs   (Не использовать)
+├── 📄 next.config.ts      (Не использовать)
+├── 📄 package.json        (Не использовать)
+├── 📄 postcss.config.mjs  (Не использовать)
+├── 📄 test.ts             (Не использовать)
+├── 📄 tsconfig.json       (Не использовать)
+│
+├── 📁 public/ (Папка для изображений)
+│   ├── 🖼️ file.svg
+│   ├── 🖼️ globe.svg
+│   ├── 🖼️ next.svg
+│   ├── 🖼️ vercel.svg
+│   └── 🖼️ window.svg
+│
+└── 📁 src/ (Основная папка для работы с сайтом)
+    ├── 📁 app/ (Frontend)
+    │   ├── 🖼️ favicon.ico    (28K)
+    │   ├── 📄 globals.css     (26 стр.)
+    │   ├── 📄 layout.tsx      (33 стр.)
+    │   ├── 📄 page.tsx        (65 стр.)
+    │   └── 📁 api/
+    │       └── 📁 [[...slugs]]/  (GET, POST, PUT, DELETE методы взаимодействия пользователя)
+    │
+    └── 📁 server/ (Backend)
+        ├── 📁 api/         ← здесь Elysia-роуты (handlers: GET, POST, PUT, DELETE)
+        └── 📁 shared/
+            └── 📁 shemas/  ← Zod-схемы, которые используются МЕЖДУ api и app

@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg:     #0d0d0f;
+  --bg2:    #131316;
+  --bg3:    #1a1a1f;
+  --border: #2a2a35;
+  --orange: #f05a1a;
+  --orange2:#ff7b3a;
+  --text:   #e8e8f0;
+  --muted:  #7a7a95;
+  --card:   #17171d;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ─── Animations ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.blink { animation: blink 1.5s infinite; }
+
+/* ─── Buttons ─── */
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  transition: all 0.2s;
+}
+.btn-primary:hover {
+  background: var(--orange2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(240,90,26,.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ─── Nav links ─── */
+.nav-link { color: var(--muted); transition: color 0.2s; }
+.nav-link:hover { color: var(--text); }
+
+/* ─── Feature cards ─── */
+.feature-card {
+  background: var(--bg2);
+  transition: background 0.2s;
+}
+.feature-card:hover { background: var(--bg3); }
+
+/* ─── Step cards ─── */
+.step-card {
+  position: relative;
+  overflow: hidden;
+}
+.step-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.step-card:hover::after { transform: scaleX(1); }
+
+/* ─── Team cards ─── */
+.team-card { transition: border-color 0.2s, transform 0.2s; }
+.team-card:hover {
+  border-color: var(--orange) !important;
+  transform: translateY(-4px);
+}
+
+/* ─── Footer / Social ─── */
+.footer-link { color: var(--muted); transition: color 0.2s; }
+.footer-link:hover { color: var(--text); }
+
+.social-btn { transition: all 0.2s; }
+.social-btn:hover {
+  border-color: var(--orange) !important;
+  color: var(--orange) !important;
+}
+
+/* ─── Scroll Reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

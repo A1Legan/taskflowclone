@@ -1,0 +1,26 @@
+[
+  {
+    "email": "vladik034155@gmail.com",
+    "name": "vladocs_137",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocLSlDqZlPp3f2sI6ZNh51i-0vAO6J3VYO-kPdKowF5LO6YFmHM6=s96-c",
+    "provider": "google",
+    "id": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "createdAt": "2026-04-14T23:13:56.792Z"
+  },
+  {
+    "email": "vladislavboronin230@gmail.com",
+    "name": "Влад Боронин",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocLJ27R5J7I5kznkZ0D9NgPirjCZetO39ygP1NXGSyhEq97Khg=s96-c",
+    "provider": "google",
+    "id": "4592bd8b-f638-4f71-a098-2803abb0ad99",
+    "createdAt": "2026-04-14T23:21:07.738Z"
+  },
+  {
+    "email": "vladislavka98228@gmail.com",
+    "name": "Владислав",
+    "passwordHash": "df07cda2c56ff517036f706a9d19cd68:493c138c0dbcb008e62b629d2946602dfdb61b6ae6eed67deef1313afb9e2a5f076a2989ca18255960dc3b2be10560a0a4ffdae7f434274e59a9ff61c16c13fb",
+    "provider": "credentials",
+    "id": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "createdAt": "2026-04-14T23:29:01.781Z"
+  }
+]
