@@ -1,0 +1,61 @@
+[
+  {
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "targetUserId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "status": "pending",
+    "expiresAt": "2026-04-22T20:31:16.652Z",
+    "id": "952ee438-d7ac-467b-9341-9725627ce1d5",
+    "token": "4afc7d7fda8f7c1ec94829e0e70554dc3767fa155c4a67c6",
+    "createdAt": "2026-04-15T20:31:16.653Z"
+  },
+  {
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "targetUserId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "status": "accepted",
+    "expiresAt": "2026-04-22T20:36:44.511Z",
+    "id": "0068ab4a-d80a-4851-99ef-92f45aab6f51",
+    "token": "a181f2bd1138e7108c5c9eeea13ccfa80ffa2fcc6b46c3e0",
+    "createdAt": "2026-04-15T20:36:44.511Z"
+  },
+  {
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "targetUserId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "status": "accepted",
+    "expiresAt": "2026-04-22T21:10:42.108Z",
+    "id": "191a4f66-0cb6-455b-ad02-30f3d54b2aa2",
+    "token": "cb561565dc8ac8df797f5392e963c3f766c9b2f21d4aa456",
+    "createdAt": "2026-04-15T21:10:42.109Z"
+  },
+  {
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "status": "pending",
+    "expiresAt": "2026-04-22T21:11:21.980Z",
+    "id": "68f288d0-b69f-47b2-87d8-158546ce7ed6",
+    "token": "a203c12fc8668025868bc310f67966ff727ca916cf840d65",
+    "createdAt": "2026-04-15T21:11:21.981Z"
+  },
+  {
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "status": "pending",
+    "expiresAt": "2026-04-22T21:11:22.279Z",
+    "id": "4f59e948-267d-4649-bfbd-5ca71ba9e900",
+    "token": "c207c7d160a0f9ea4e527dffea242c20c532a52c65df2396",
+    "createdAt": "2026-04-15T21:11:22.279Z"
+  },
+  {
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitedBy": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "targetUserId": "4592bd8b-f638-4f71-a098-2803abb0ad99",
+    "roleId": "1c042bcd-900e-4e8d-bf0d-5a56fbf64bac",
+    "status": "pending",
+    "expiresAt": "2026-04-22T22:10:17.677Z",
+    "id": "2cd93bea-e15b-48c4-93fa-fc53548bf3b1",
+    "token": "cca9fed5c029fbd77cdc2619acbe2aea671cf49e49a0e405",
+    "createdAt": "2026-04-15T22:10:17.688Z"
+  }
+]

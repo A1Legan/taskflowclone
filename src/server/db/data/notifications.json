@@ -1,0 +1,151 @@
+[
+  {
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "type": "project_invitation",
+    "title": "Приглашение в проект",
+    "message": "Владислав приглашает вас в проект «Модификация TaskFlow»",
+    "read": true,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "c617709d-0657-4ef2-8fb4-17bec28339ae",
+    "createdAt": "2026-04-15T20:31:16.654Z"
+  },
+  {
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "type": "project_invitation",
+    "title": "Приглашение в проект",
+    "message": "Владислав приглашает вас в проект «Модификация TaskFlow»",
+    "read": true,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "invitationToken": "a181f2bd1138e7108c5c9eeea13ccfa80ffa2fcc6b46c3e0",
+    "id": "6f9012c8-a485-4481-981f-3170cce1c68c",
+    "createdAt": "2026-04-15T20:36:44.513Z"
+  },
+  {
+    "userId": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "type": "project_invitation",
+    "title": "Новый участник",
+    "message": "vladocs_137 присоединился к проекту «Модификация TaskFlow»",
+    "read": true,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "86f841b0-d054-4a93-bc30-b2d7b0283428",
+    "createdAt": "2026-04-15T20:36:58.982Z"
+  },
+  {
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "type": "role_assigned",
+    "title": "Вам назначена роль",
+    "message": "Владислав назначил вам роль «Сотрудник» в проекте «Модификация TaskFlow»",
+    "read": true,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "42775078-87a4-42b3-9c5f-7c9363a2fce8",
+    "createdAt": "2026-04-15T20:38:36.391Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «Кнопку \"Сотрудники\"»",
+    "taskId": "6131df3a-e52d-479b-8ba8-f92e964408d7",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": true,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "756dbf45-2bf1-4fb1-a6b9-3068b0956e72",
+    "createdAt": "2026-04-15T20:39:11.411Z"
+  },
+  {
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "type": "project_invitation",
+    "title": "Приглашение в проект",
+    "message": "Владислав приглашает вас в проект «вапзролрол»",
+    "read": true,
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitationToken": "cb561565dc8ac8df797f5392e963c3f766c9b2f21d4aa456",
+    "id": "253918ec-1cb4-42c7-8a36-4b635a1a10bc",
+    "createdAt": "2026-04-15T21:10:42.110Z"
+  },
+  {
+    "userId": "a64bb93a-b6a2-499c-9d57-a4769d11d431",
+    "type": "project_invitation",
+    "title": "Новый участник",
+    "message": "vladocs_137 присоединился к проекту «вапзролрол»",
+    "read": true,
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "id": "0ddd27a7-c964-40e7-bf62-e0f885e2698f",
+    "createdAt": "2026-04-15T21:12:26.290Z"
+  },
+  {
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "type": "role_assigned",
+    "title": "Вам назначена роль",
+    "message": "Владислав назначил вам роль «Дизайнер» в проекте «вапзролрол»",
+    "read": true,
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "id": "f77a4155-7e31-47af-b824-fe1d713c5b63",
+    "createdAt": "2026-04-15T21:12:52.216Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «апро»",
+    "taskId": "2569fcf1-b197-4cdb-9d25-bdf03cbeb081",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": true,
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "id": "fef204c1-be23-4714-8886-d7959f1bbfa1",
+    "createdAt": "2026-04-15T21:13:16.700Z"
+  },
+  {
+    "userId": "4592bd8b-f638-4f71-a098-2803abb0ad99",
+    "type": "project_invitation",
+    "title": "Приглашение в проект",
+    "message": "Владислав приглашает вас в проект «вапзролрол» на должность «Дизайнер»",
+    "read": true,
+    "projectId": "d63178eb-0a2b-4f27-a68e-358ca4491b20",
+    "invitationToken": "cca9fed5c029fbd77cdc2619acbe2aea671cf49e49a0e405",
+    "id": "244168b9-6ba1-446d-83c5-5305f41c959c",
+    "createdAt": "2026-04-15T22:10:17.690Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «Приглашения в команду»",
+    "taskId": "6708abe6-830b-4256-8374-c3c883939827",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": false,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "33e66829-8996-4ebf-a669-d97fc082e0db",
+    "createdAt": "2026-04-16T12:33:50.125Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «Приглашения в команду»",
+    "taskId": "6708abe6-830b-4256-8374-c3c883939827",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": false,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "7d7fe67d-a0f9-4be0-b9ef-851f424a2db3",
+    "createdAt": "2026-04-16T12:34:06.413Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «Приглашения в команду»",
+    "taskId": "6708abe6-830b-4256-8374-c3c883939827",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": false,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "2934c56f-c119-4bbf-a647-4f753d43352b",
+    "createdAt": "2026-04-16T12:34:46.815Z"
+  },
+  {
+    "type": "task_updated",
+    "title": "Задача обновлена",
+    "message": "Владислав изменил задачу «Приглашения в команду»",
+    "taskId": "6708abe6-830b-4256-8374-c3c883939827",
+    "userId": "723a5878-81e5-46bd-a6f5-75d81db554c1",
+    "read": false,
+    "projectId": "0e2b14b6-0f63-4c29-9dae-2d475178d147",
+    "id": "167e5bda-c881-4254-97ae-be6aa0dd9379",
+    "createdAt": "2026-04-16T12:35:31.284Z"
+  }
+]

@@ -11,6 +11,20 @@
   --text:   #e8e8f0;
   --muted:  #7a7a95;
   --card:   #17171d;
+  --header-bg: rgba(13,13,15,0.92);
+}
+
+[data-theme="light"] {
+  --bg:     #f0f0f5;
+  --bg2:    #ffffff;
+  --bg3:    #e8e8f0;
+  --border: #d0d0dc;
+  --orange: #e85010;
+  --orange2:#f06a2a;
+  --text:   #18181f;
+  --muted:  #6a6a85;
+  --card:   #ffffff;
+  --header-bg: rgba(255,255,255,0.92);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

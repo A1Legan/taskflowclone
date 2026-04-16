@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/server/auth/session";
-import { getUserById, getProjectsByUser, getTasksByProject } from "@/server/db/database";
+import { getUserById, getProjectsByUser, getProjectsMemberOf, getTasksByProject, getUserNotifications } from "@/server/db/database";
 import ProfileClient from "./ProfileClient";
 
 interface Props {
@@ -21,11 +21,13 @@ export default async function ProfilePage({ params }: Props) {
   const user = getUserById(userId);
   if (!user) redirect("/login");
 
-  const projects = getProjectsByUser(userId);
-  const projectsWithCounts = projects.map((p) => ({
-    ...p,
-    taskCount: getTasksByProject(p.id).length,
+  const ownedProjects = getProjectsByUser(userId).map((p) => ({
+    ...p, taskCount: getTasksByProject(p.id).length,
   }));
+  const memberProjects = getProjectsMemberOf(userId).map((p) => ({
+    ...p, taskCount: getTasksByProject(p.id).length,
+  }));
+  const notifications = getUserNotifications(userId);
 
   return (
     <ProfileClient
@@ -33,7 +35,9 @@ export default async function ProfilePage({ params }: Props) {
       userName={user.name}
       userEmail={user.email}
       userImage={user.image}
-      initialProjects={projectsWithCounts}
+      initialOwnedProjects={ownedProjects}
+      initialMemberProjects={memberProjects}
+      initialNotifications={notifications}
     />
   );
 }
