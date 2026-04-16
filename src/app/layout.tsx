@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Inter } from "next/font/google";
 // import { Geist, Geist_Mono } from "next/font/google";
 
 // const geistSans = Geist({
@@ -11,6 +12,11 @@ import "./globals.css";
 //   variable: "--font-geist-mono",
 //   subsets: ["latin"],
 // });
+
+const inter = Inter({
+	subsets: ["latin"],
+	variable: "--font-sans",
+});
 
 export const metadata: Metadata = {
 	title: "TaskFlow — Автоматизация внутренних задач",
@@ -27,7 +33,7 @@ export default function RootLayout({
 		<html
 			lang="ru"
 			suppressHydrationWarning
-			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+			className={`${inter.variable} h-full antialiased`}
 		>
 			<head>
 				{/* Инициализация темы до первого рендера — убирает мигание */}
