@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "elysia": "^1.4.28",
+    "geist": "^1.7.0",
     "next": "14",
     "react": "18",
     "react-dom": "18",
