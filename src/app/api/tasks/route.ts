@@ -14,6 +14,28 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ tasks: getTasksByProject(projectId) });
 }
 
+const MAX_DATE = new Date("2100-12-31T23:59:59.999Z");
+
+function validateDates(
+  deadline: string | null | undefined,
+  urgentDate: string | null | undefined,
+  minDate: Date
+): string | null {
+  if (deadline) {
+    const dl = new Date(deadline);
+    if (isNaN(dl.getTime()))   return "Некорректная дата дедлайна";
+    if (dl < minDate)          return "Дедлайн не может быть раньше даты создания задачи";
+    if (dl > MAX_DATE)         return "Дедлайн не может быть позже 2100 года";
+  }
+  if (urgentDate) {
+    const ud = new Date(urgentDate);
+    if (isNaN(ud.getTime()))   return "Некорректная дата «Срочно»";
+    if (ud > MAX_DATE)         return "Дата «Срочно» не может быть позже 2100 года";
+    if (deadline && ud > new Date(deadline)) return "Дата «Срочно» не может быть позже дедлайна";
+  }
+  return null;
+}
+
 /* POST — create task */
 export async function POST(req: NextRequest) {
   const session = getSessionFromRequest(req);
@@ -25,6 +47,9 @@ export async function POST(req: NextRequest) {
 
   if (!title?.trim()) return NextResponse.json({ error: "Название задачи обязательно" }, { status: 400 });
   if (!projectId)     return NextResponse.json({ error: "projectId обязателен" }, { status: 400 });
+
+  const dateErr = validateDates(deadline, urgentDate, new Date());
+  if (dateErr) return NextResponse.json({ error: dateErr }, { status: 400 });
 
   const task = createTask({
     userId: session.userId,
@@ -60,6 +85,18 @@ export async function PATCH(req: NextRequest) {
   if (!id) return NextResponse.json({ error: "ID задачи обязателен" }, { status: 400 });
 
   const before = getTaskById(id);
+  if (!before) return NextResponse.json({ error: "Задача не найдена" }, { status: 404 });
+
+  if (updates.deadline !== undefined || updates.urgentDate !== undefined) {
+    const minDate = new Date(before.createdAt);
+    const dateErr = validateDates(
+      updates.deadline ?? before.deadline,
+      updates.urgentDate ?? before.urgentDate,
+      minDate
+    );
+    if (dateErr) return NextResponse.json({ error: dateErr }, { status: 400 });
+  }
+
   const task = updateTask(id, session.userId, updates);
   if (!task) return NextResponse.json({ error: "Задача не найдена" }, { status: 404 });
 

@@ -130,9 +130,9 @@ function RegisterForm() {
   return (
     <div className="w-full max-w-[400px]">
       {/* Logo */}
-      <div className="text-xl font-black tracking-tight mb-8">
+      <Link href="/" className="text-xl font-black tracking-tight mb-8">
         Task<span style={{ color: "var(--orange)" }}>Flow</span>
-      </div>
+      </Link>
 
       <h1 className="text-3xl font-bold mb-1">Добро пожаловать!</h1>
       <p className="mb-8 text-sm" style={{ color: "var(--muted)" }}>Введите данные для создания аккаунта</p>

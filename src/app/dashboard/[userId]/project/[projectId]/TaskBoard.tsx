@@ -349,7 +349,27 @@ export default function TaskBoard({
   const handleFormSubmit=async(e:React.FormEvent)=>{
     e.preventDefault(); setFormErr("");
     if(!formValues.title.trim()){setFormErr("Введите название задачи");return;}
-    if(formValues.urgentDate&&formValues.deadline&&formValues.urgentDate>formValues.deadline){setFormErr("Дата «Срочно» не может быть позже дедлайна");return;}
+
+    /* ── date validation ── */
+    const today = new Date(); today.setHours(0,0,0,0);
+    const MAX_DATE_STR = "2100-12-31";
+    if(formValues.deadline){
+      const dl=new Date(formValues.deadline);
+      const isEditing = activeForm?.mode==="edit" && activeForm.taskId;
+      const editTask = isEditing ? tasks.find(t=>t.id===activeForm.taskId) : null;
+      const minDate = editTask ? new Date(editTask.createdAt) : today;
+      minDate.setHours(0,0,0,0);
+      if(dl<minDate){
+        setFormErr(isEditing?"Дедлайн не может быть раньше даты создания задачи":"Дедлайн не может быть раньше сегодняшней даты");
+        return;
+      }
+      if(formValues.deadline>MAX_DATE_STR){setFormErr("Дедлайн не может быть позже 2100 года");return;}
+    }
+    if(formValues.urgentDate){
+      if(formValues.urgentDate>MAX_DATE_STR){setFormErr("Дата «Срочно» не может быть позже 2100 года");return;}
+      if(formValues.deadline&&formValues.urgentDate>formValues.deadline){setFormErr("Дата «Срочно» не может быть позже дедлайна");return;}
+    }
+
     const big=formValues.items.find(i=>i.description.length>200);
     if(big){setFormErr(`Описание пункта "${big.title||"без названия"}" превышает 200 символов`);return;}
     setFormSaving(true);
@@ -627,13 +647,23 @@ export default function TaskBoard({
               {unreadCount>0&&<span className="absolute -top-1 -right-1 text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full" style={{backgroundColor:"#ff4040",color:"#fff"}}>{unreadCount>9?"9+":unreadCount}</span>}
             </button>
             {canManageRoles&&(
-              <button onClick={()=>setShowAddEmp(true)}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all"
-                style={{borderColor:"var(--border)",color:"var(--muted)"}}
-                onMouseEnter={e=>{e.currentTarget.style.borderColor="var(--orange)";e.currentTarget.style.color="var(--orange)";}}
-                onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border)";e.currentTarget.style.color="var(--muted)";}}>
-                👤+ <span>Сотрудники</span>
-              </button>
+              <>
+                {/* Мобайл: иконка-кнопка */}
+                <button onClick={()=>setShowAddEmp(true)}
+                  className="sm:hidden w-9 h-9 flex items-center justify-center rounded-xl border transition-all"
+                  style={{borderColor:"var(--border)",color:"var(--muted)"}}
+                  title="Добавить сотрудника">
+                  👤
+                </button>
+                {/* Десктоп: кнопка с текстом */}
+                <button onClick={()=>setShowAddEmp(true)}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-sm font-semibold transition-all"
+                  style={{borderColor:"var(--border)",color:"var(--muted)"}}
+                  onMouseEnter={e=>{e.currentTarget.style.borderColor="var(--orange)";e.currentTarget.style.color="var(--orange)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border)";e.currentTarget.style.color="var(--muted)";}}>
+                  👤+ <span>Сотрудники</span>
+                </button>
+              </>
             )}
             {canManageTasks&&(
               <button onClick={openCreate} className="btn-primary inline-flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold text-sm">
@@ -1107,8 +1137,13 @@ export default function TaskBoard({
               <div>
                 <label className="block text-sm font-semibold mb-2">Сроки</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div><label className="block text-xs mb-1.5" style={{color:"var(--muted)"}}>Дедлайн</label><input type="date" value={formValues.deadline} onChange={e=>setFormValues(f=>({...f,deadline:e.target.value}))} className={iC} style={iS} onFocus={fB} onBlur={bB}/></div>
-                  <div><label className="block text-xs mb-1.5" style={{color:"var(--muted)"}}>«Срочно» начиная с</label><input type="date" value={formValues.urgentDate} max={formValues.deadline||undefined} onChange={e=>setFormValues(f=>({...f,urgentDate:e.target.value}))} className={iC} style={iS} onFocus={fB} onBlur={bB}/></div>
+                  <div><label className="block text-xs mb-1.5" style={{color:"var(--muted)"}}>Дедлайн</label><input type="date" value={formValues.deadline}
+                    min={activeForm?.mode==="edit"&&activeForm.taskId?(()=>{const t=tasks.find(x=>x.id===activeForm.taskId);return t?new Date(t.createdAt).toISOString().substring(0,10):new Date().toISOString().substring(0,10);})():new Date().toISOString().substring(0,10)}
+                    max="2100-12-31"
+                    onChange={e=>setFormValues(f=>({...f,deadline:e.target.value}))} className={iC} style={iS} onFocus={fB} onBlur={bB}/></div>
+                  <div><label className="block text-xs mb-1.5" style={{color:"var(--muted)"}}>«Срочно» начиная с</label><input type="date" value={formValues.urgentDate}
+                    max={formValues.deadline||"2100-12-31"}
+                    onChange={e=>setFormValues(f=>({...f,urgentDate:e.target.value}))} className={iC} style={iS} onFocus={fB} onBlur={bB}/></div>
                 </div>
               </div>
               <div>
